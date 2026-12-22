@@ -1,1 +1,137 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ajay ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffd6e7,#fff0f5,#ffc1dc);
+  overflow: hidden;
+}
+
+.card {
+  width: 88%;
+  max-width: 390px;
+  padding: 35px 25px;
+  background: white;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 10px 35px #d76c9955;
+  z-index: 2;
+}
+
+h1 { color: #e65b91; }
+
+p {
+  color: #765666;
+  font-size: 18px;
+  line-height: 1.7;
+  min-height: 110px;
+}
+
+#emoji { font-size: 55px; }
+
+button {
+  background: #ed75a4;
+  color: white;
+  border: 0;
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-size: 16px;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  animation: float 7s infinite;
+  font-size: 25px;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart" style="left:10%">❤️</div>
+<div class="heart" style="left:30%;animation-delay:2s">💕</div>
+<div class="heart" style="left:70%;animation-delay:1s">💗</div>
+<div class="heart" style="left:90%;animation-delay:3s">💖</div>
+
+<div class="card">
+  <div id="emoji">💌</div>
+  <h1 id="heading">Hey Ajay! ❤️</h1>
+  <p id="message">Wait… someone has a little surprise for you!</p>
+  <button id="next" onclick="nextMessage()">Open My Surprise 💌</button>
+</div>
+
+<script>
+const messages = [
+{
+emoji:"🥰",
+heading:"A Little Secret",
+message:"Ek gall dassan? Tainu shayad idea vi nahi, but you make my ordinary days a little more special.",
+button:"Aww, Next! ❤️"
+},
+{
+emoji:"😜",
+heading:"Warning Mr. Ajay!",
+message:"You have officially become someone's favourite person. And yes… that someone is me! 🙈❤️",
+button:"Next Surprise 😍"
+},
+{
+emoji:"💗",
+heading:"Little Moments",
+message:"If I could pause one moment, it would be one of those moments when we're together, laughing without any reason. ❤️",
+button:"A Little More… 💌"
+},
+{
+emoji:"📖",
+heading:"My Favourite Chapter",
+message:"Ajay, you're not just a part of my story… you're one of my favourite chapters. ❤️",
+button:"Last Surprise? 🙈"
+},
+{
+emoji:"🤗",
+heading:"Thank You, Ajay!",
+message:"I'm really happy you're in my life. Stay the same, keep smiling, and let's make lots of beautiful memories together. Love you, Ajay! ❤️🧿",
+button:"A Big Hug for You 🤗"
+}
+];
+
+let current = -1;
+
+function nextMessage() {
+current++;
+
+if(current < messages.length) {
+const m = messages[current];
+document.getElementById("emoji").innerText = m.emoji;
+document.getElementById("heading").innerText = m.heading;
+document.getElementById("message").innerText = m.message;
+document.getElementById("next").innerText = m.button;
+} else {
+document.getElementById("emoji").innerText = "❤️";
+document.getElementById("heading").innerText = "For You, Ajay!";
+document.getElementById("message").innerText = "Made with lots of love, just for you. ❤️";
+document.getElementById("next").style.display = "none";
+}
+}
+</script>
+
+</body>
+</html>
+
